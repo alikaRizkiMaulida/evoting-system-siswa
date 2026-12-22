@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --primary: #2F5D7C;
+  --primary-dark: #1E3A52;
+  --secondary: #E89B5B;
+  --bg-body: #EEF3F7;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #E6EEF4;
+  --border-color: #D6E1EA;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --status-success: #16A34A;
+  --status-warning: #D97706;
+  --status-danger: #DC2626;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-theme="dark"],
+.dark {
+  --bg-body: #0B1220;
+  --bg-card: #162133;
+  --bg-subtle: #0F172A;
+  --border-color: #2A3A52;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft tinted canvas with subtle geometric Islamic star texture & radial warmth */
+.bg-canvas-pattern {
+  background-color: var(--bg-body);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(47, 93, 124, 0.11), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgba(232, 155, 91, 0.10), transparent 58%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232F5D7C' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='36,8 43,24 60,24 46,34 51,51 36,41 21,51 26,34 12,24 29,24'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 72px 72px;
+}
+
+:root[data-theme="dark"] .bg-canvas-pattern,
+.dark .bg-canvas-pattern {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(47, 93, 124, 0.24), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgba(232, 155, 91, 0.10), transparent 58%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon points='36,8 43,24 60,24 46,34 51,51 36,41 21,51 26,34 12,24 29,24'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 72px 72px;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyframe animations (compositor-friendly transform & opacity only) */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes barScaleIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-animate {
+  transform-origin: left center;
+  animation: barScaleIn 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes barSheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.bar-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: barSheen 2.8s ease-in-out infinite;
+}
+
+@keyframes subtleZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.animate-banner-drift {
+  animation: subtleZoom 16s ease-in-out infinite;
+}
+
+@keyframes ringDraw {
+  from {
+    stroke-dashoffset: 226.2;
+  }
+}
+
+.animate-ring-draw {
+  animation: ringDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-hover-lift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(30, 58, 82, 0.16);
+}
+
+:root[data-theme="dark"] .card-hover-lift:hover,
+.dark .card-hover-lift:hover {
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel-animate {
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-animate {
+  animation: toastSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float-gentle,
+  .bar-animate,
+  .bar-sheen::after,
+  .animate-banner-drift,
+  .animate-ring-draw,
+  .modal-panel-animate,
+  .toast-animate {
+    animation: none !important;
+  }
+  .card-hover-lift:hover {
+    transform: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Official print stylesheet for Berita Acara Hasil Pemilihan */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

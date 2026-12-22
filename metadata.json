@@ -1,0 +1,6 @@
+{
+  "name": "Sistem E-Voting Santri TPQ Ulul Albab",
+  "description": "Aplikasi pemilihan ketua santri dan voting kegiatan sekolah TPQ Ulul Albab (Yayasan Adrikma Ulul Albab, Cileungsi - Bogor) berbasis RBAC dengan hasil real-time dan jaminan kerahasiaan suara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

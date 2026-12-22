@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem E-Voting Santri TPQ Ulul Albab</title>
+    <meta
+      name="description"
+      content="Aplikasi pemilihan ketua santri dan voting kegiatan TPQ Ulul Albab (Yayasan Adrikma Ulul Albab, Cileungsi - Bogor) berbasis RBAC dengan hasil real-time dan kerahasiaan suara."
+    />
+    <meta property="og:title" content="Sistem E-Voting Santri TPQ Ulul Albab" />
+    <meta
+      property="og:description"
+      content="Pemilihan ketua santri digital yang jujur, transparan, dan responsif dengan mekanisme 1 Pemilih = 1 Suara."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tpq_theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
